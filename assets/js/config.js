@@ -1,2 +1,2 @@
 // Chave PÚBLICA (anon/publishable). NUNCA coloque a service_role aqui.
-window.RN_CONFIG={url:"https://SEU-PROJETO.supabase.co",key:"SUA_CHAVE_ANON_PUBLICA"};
+window.RN_CONFIG={url:"https://qllrztpuascvyncoskra.supabase.co",key:"sb_publishable_VJP0T3Ojvy5nEIRXKGx0Bg_2btMdO8L"};

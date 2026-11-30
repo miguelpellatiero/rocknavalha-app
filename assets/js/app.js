@@ -3,8 +3,8 @@ var WHATS = "5512997083768";
 var SERVICOS = ["Corte de cabelo","Corte em degradê","Corte com navalha","Corte com tesoura","Corte militar","Corte infantil","Corte personalizado","Barba","Barba com navalha","Barbear com toalha quente","Cabelo e barba","Coloração","Depilação com cera","Raspar a cabeça"];
 var PROFISSIONAIS = ["Qualquer profissional","Rodrigo"];
 // 0=dom ... 6=sáb ; [abre, fecha] em horas. null = fechado
-var HORARIO = {0:null,1:null,2:[9,19],3:[9,19],4:[9,19],5:[9,19],6:[9,18]};
-var PASSO = 30, DIAS_A_FRENTE = 14;
+var HORARIO = {0:null,1:null,2:[9,18],3:[9,18],4:[9,18],5:[9,18],6:[9,18]};
+var PASSO = 40, DIAS_A_FRENTE = 14;
 // ======================================
 var NOMES = ["Domingo","Segunda","Terça","Quarta","Quinta","Sexta","Sábado"];
 var S = {serv:null,prof:PROFISSIONAIS[0],dia:null,hora:null};
@@ -14,64 +14,6 @@ function fmtH(m){return pad(Math.floor(m/60))+":"+pad(m%60)}
 
 $("lista").innerHTML = SERVICOS.map(function(s){return "<li>"+s+"</li>"}).join("");
 $("horarios").innerHTML = [2,3,4,5,6,0,1].map(function(d){var h=HORARIO[d];return "<tr><td>"+NOMES[d]+"</td><td>"+(h?pad(h[0])+":00 – "+pad(h[1])+":00":"Fechado")+"</td></tr>"}).join("");
-
-function chips(el,arr,key){
-  $(el).innerHTML="";
-  arr.forEach(function(v){
-    var b=document.createElement("button");b.type="button";b.className="chip";b.textContent=v;
-    b.setAttribute("aria-pressed",S[key]===v);
-    b.onclick=function(){S[key]=v;chips(el,arr,key);resumo()};
-    $(el).appendChild(b);
-  });
-}
-chips("o-serv",SERVICOS,"serv");chips("o-prof",PROFISSIONAIS,"prof");
-
-var dias=[];
-(function(){
-  var d=new Date();d.setHours(0,0,0,0);
-  for(var i=0;i<=DIAS_A_FRENTE;i++){var x=new Date(d);x.setDate(d.getDate()+i);if(HORARIO[x.getDay()])dias.push(x)}
-})();
-function key(d){return d.getFullYear()+"-"+pad(d.getMonth()+1)+"-"+pad(d.getDate())}
-function desenhaDias(){
-  $("o-dia").innerHTML="";
-  dias.forEach(function(d){
-    var b=document.createElement("button");b.type="button";b.className="chip";
-    b.innerHTML=NOMES[d.getDay()].slice(0,3)+"<small>"+pad(d.getDate())+"/"+pad(d.getMonth()+1)+"</small>";
-    b.setAttribute("aria-pressed",S.dia===key(d));
-    b.onclick=function(){S.dia=key(d);S.hora=null;desenhaDias();desenhaHoras();resumo()};
-    $("o-dia").appendChild(b);
-  });
-}
-function desenhaHoras(){
-  var el=$("o-hora");el.innerHTML="";
-  if(!S.dia){el.textContent="Escolha um dia primeiro.";return}
-  var p=S.dia.split("-"),d=new Date(+p[0],+p[1]-1,+p[2]),h=HORARIO[d.getDay()];
-  var agora=new Date(),hoje=key(agora)===S.dia,min=agora.getHours()*60+agora.getMinutes()+30;
-  for(var m=h[0]*60;m<h[1]*60;m+=PASSO){
-    var b=document.createElement("button");b.type="button";b.className="slot";b.textContent=fmtH(m);
-    b.disabled=hoje&&m<min;
-    b.setAttribute("aria-pressed",S.hora===fmtH(m));
-    (function(t){b.onclick=function(){S.hora=t;desenhaHoras();resumo()}})(fmtH(m));
-    el.appendChild(b);
-  }
-}
-desenhaDias();desenhaHoras();
-
-function dataBR(k){var p=k.split("-"),d=new Date(+p[0],+p[1]-1,+p[2]);return NOMES[d.getDay()]+", "+p[2]+"/"+p[1]}
-function resumo(){
-  $("resumo").textContent = (S.serv&&S.dia&&S.hora)
-    ? S.serv+" com "+(S.prof==="Qualquer profissional"?"o primeiro profissional livre":S.prof)+" · "+dataBR(S.dia)+" às "+S.hora
-    : "Escolha serviço, dia e horário.";
-}
-$("enviar").onclick=function(){
-  var n=$("nome").value.trim(),t=$("tel").value.trim(),e=$("erro");
-  if(!S.serv||!S.dia||!S.hora){e.textContent="Escolha serviço, dia e horário.";return}
-  if(n.length<2){e.textContent="Informe seu nome.";return}
-  if(t.replace(/\D/g,"").length<10){e.textContent="Informe um WhatsApp com DDD.";return}
-  e.textContent="";
-  var msg="Olá! Quero agendar na Rock & Navalha.\n\nServiço: "+S.serv+"\nProfissional: "+S.prof+"\nDia: "+dataBR(S.dia)+"\nHorário: "+S.hora+"\nNome: "+n+"\nWhatsApp: "+t;
-  window.open("https://wa.me/"+WHATS+"?text="+encodeURIComponent(msg),"_blank","noopener");
-};
 
 (function(){
   var a=new Date(),h=HORARIO[a.getDay()],m=a.getHours()+a.getMinutes()/60,el=$("status");

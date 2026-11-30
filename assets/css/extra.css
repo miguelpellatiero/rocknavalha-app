@@ -1,4 +1,5 @@
 .plan{border:1px solid rgba(255,255,255,.35);border-radius:16px;padding:32px;max-width:640px;background:rgba(255,255,255,.04)}
+.plan-list{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr));gap:18px;align-items:stretch}.plan-list .plan{width:100%;max-width:640px;box-sizing:border-box;justify-self:center}
 .plan h2{margin-bottom:8px}.plan .price{font:700 56px Cinzel,serif;line-height:1;margin-bottom:12px}
 .news{display:grid;gap:12px;max-width:520px}
 .chk{display:flex;gap:10px;align-items:flex-start;font-size:14px}.chk input{width:auto;margin-top:4px}

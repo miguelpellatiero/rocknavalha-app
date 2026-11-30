@@ -111,7 +111,36 @@ input::placeholder{color:#8c8c8c}
 #glow{position:fixed;left:0;top:0;width:380px;height:380px;margin:-190px 0 0 -190px;border-radius:50%;background:radial-gradient(circle,rgba(255,255,255,.10),transparent 65%);pointer-events:none;z-index:4;opacity:0;transition:opacity .3s}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}.js .rv{opacity:1;transform:none;filter:none}}
 
+/* BotÃµes em vidro fosco */
+.btn,#music-toggle,#inst{
+  border:1px solid rgba(255,255,255,.38);
+  border-radius:999px;
+  background:rgba(255,255,255,.10);
+  color:#fff;
+  -webkit-backdrop-filter:blur(14px) saturate(145%);
+  backdrop-filter:blur(14px) saturate(145%);
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.24),0 8px 28px rgba(0,0,0,.28);
+  transition:background .2s ease,border-color .2s ease,box-shadow .2s ease,transform .2s ease;
+}
+.btn:hover,#music-toggle:hover,#inst:hover{
+  background:rgba(255,255,255,.2);
+  border-color:rgba(255,255,255,.72);
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.34),0 10px 32px rgba(0,0,0,.38),0 0 18px rgba(255,255,255,.12);
+  transform:translateY(-2px);
+}
+.btn:active,#music-toggle:active,#inst:active{transform:translateY(0) scale(.98)}
+.btn:focus-visible,#music-toggle:focus-visible,#inst:focus-visible{outline:2px solid #fff;outline-offset:4px}
+.btn.ghost{color:#fff;border-color:rgba(255,255,255,.38)}
+#enviar{background:rgba(255,255,255,.16);color:#fff;border-color:rgba(255,255,255,.52)}
+#enviar:hover{background:rgba(255,255,255,.25)}
+#music-toggle[aria-pressed=true]{background:rgba(255,255,255,.3);color:#fff}
+@media(prefers-reduced-motion:reduce){.btn,#music-toggle,#inst{transition:none}}
+
 .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
 .skip{position:absolute;left:12px;top:-60px;z-index:10;background:#fff;color:#000;padding:10px 16px;font-weight:700;text-decoration:none}
 .skip:focus{top:calc(12px + env(safe-area-inset-top,0px))}
 main:focus{outline:none}
+
+/* Leitura e navegação mais confortáveis em telas pequenas e largas. */
+html{overflow-x:clip}img,video,canvas,svg{max-width:100%}button,a.btn{touch-action:manipulation}
+@media(max-width:560px){body{font-size:16px}.wrap{width:100%;box-sizing:border-box;padding-inline:16px}section{padding-block:clamp(42px,10vw,62px)}.panel{padding:clamp(18px,5vw,28px)}.ticker{padding-block:11px}.ticker div{font-size:16px;letter-spacing:.2em}.setlist{padding-left:1.2em}.setlist li{line-height:1.5}#agenda .wrap>h2{font-size:clamp(1.65rem,8vw,2.3rem);line-height:1.15}#agenda .wrap>p{font-size:.98rem;line-height:1.55}}
