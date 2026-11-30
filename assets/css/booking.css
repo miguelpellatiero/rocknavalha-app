@@ -29,8 +29,10 @@
 /* Header da conta e fluxo em etapas otimizado para toque no celular. */
 .account-shortcut[hidden]{display:none!important}.account-shortcut{max-width:none;margin:0;display:flex;align-items:center;gap:10px;flex:none;color:var(--bone,#f4f4f4)}
 .account-avatar-wrap{width:38px;height:38px;position:relative;display:grid;place-items:center;flex:none}.account-avatar,.account-avatar-fallback{width:38px;height:38px;border-radius:50%;object-fit:cover}.account-avatar-fallback{display:grid;place-items:center;background:#c49a58;color:#14110b;font-weight:700;letter-spacing:.03em}.account-avatar-fallback[hidden],.account-avatar[hidden]{display:none!important}.account-summary{max-width:160px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-size:14px}.account-profile-button{border:1px solid rgba(255,255,255,.3);border-radius:6px;background:transparent;color:inherit;padding:8px 11px;font:inherit;cursor:pointer}.account-profile-button:hover{background:rgba(255,255,255,.1)}
+.account-role-links{display:flex;align-items:center;gap:7px}.account-role-links[hidden],.account-role-link[hidden]{display:none!important}.account-role-link{display:inline-flex;align-items:center;justify-content:center;min-height:40px;padding:7px 10px;border:1px solid rgba(196,154,88,.65);border-radius:7px;background:rgba(196,154,88,.12);color:#f3d39b;text-decoration:none;text-align:center;font-size:.84rem;line-height:1.2;touch-action:manipulation}.account-role-link:hover{background:rgba(196,154,88,.24)}
 .booking-wizard{overflow:hidden}.booking-progress{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));list-style:none;padding:0;margin:0 0 24px;border-bottom:1px solid rgba(255,255,255,.16)}.booking-progress li{position:relative;display:flex;align-items:center;justify-content:center;gap:8px;padding:0 4px 14px;color:#999;font-size:.9rem}.booking-progress li>span{width:27px;height:27px;border:1px solid #777;border-radius:50%;display:grid;place-items:center;font-size:.8rem}.booking-progress li[aria-current="step"]{color:var(--bone,#f4f4f4)}.booking-progress li[aria-current="step"]>span{background:var(--brass,#c49a58);border-color:var(--brass,#c49a58);color:#16120b;font-weight:700}.booking-step h3{margin:0 0 18px}.booking-step fieldset{margin:14px 0}.booking-next{min-height:48px;margin-top:12px}.booking-step-actions{display:flex;gap:12px;margin-top:22px}.booking-step-actions>.btn{flex:1;min-height:48px;margin:0}.booking-step-actions>.ghost{color:var(--bone,#f4f4f4)}.booking-slots h4{margin:12px 0;color:#d4cbbd}.booking-wizard .slot-list{display:grid;grid-template-columns:repeat(auto-fill,minmax(82px,1fr));gap:9px}.booking-wizard .slot-button{min-height:46px}.booking-wizard .service-list{grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr))}.booking-wizard .booking-recipient-toggle{line-height:1.45}.booking-wizard .booking-total{margin:18px 0;padding:14px;border:1px solid rgba(255,255,255,.18);border-radius:8px;background:rgba(0,0,0,.22)}
 @media(max-width:720px){header{flex-wrap:wrap;padding:12px 14px;gap:10px}header>b{font-size:18px!important}header nav{order:3;flex:0 0 100%;display:flex;justify-content:flex-end;margin:0}header nav a.btn{margin:0;padding:10px 17px;font-size:15px}.account-shortcut{margin-left:auto}.account-summary{display:none}#agenda>.wrap>p{max-width:40ch;line-height:1.55}.booking-inline{max-width:100%;margin-top:18px}.booking-inline .booking-card{padding:22px 18px}.booking-progress li{font-size:.78rem;gap:6px}.booking-progress li>span{width:25px;height:25px}.booking-step-actions{position:sticky;bottom:0;padding:12px 0 4px;background:#11100ef2;z-index:2}.booking-step-actions>.btn{padding:12px 10px;font-size:15px}.booking-card label{margin:10px 0}.booking-wizard .service-list{grid-template-columns:1fr}}
+@media(max-width:560px){.account-role-links{gap:5px}.account-role-link{min-height:42px;padding:6px 8px;font-size:.76rem}.account-shortcut{flex-wrap:wrap;justify-content:flex-end}.account-avatar-wrap,.account-avatar,.account-avatar-fallback{width:34px;height:34px}}
 @media(max-width:380px){header>b{font-size:16px!important}.account-avatar-wrap,.account-avatar,.account-avatar-fallback{width:34px;height:34px}.booking-inline .booking-card{padding:19px 14px}.booking-progress li{font-size:.72rem}}
 .profile-details{margin:18px 0;padding:16px;border:1px solid rgba(255,255,255,.2);border-radius:9px;background:rgba(0,0,0,.18)}
 .profile-details h3{margin:0 0 12px;font-size:1.05rem}.profile-details dl{margin:0}.profile-details dl>div{padding:8px 0;border-bottom:1px solid rgba(255,255,255,.1)}.profile-details dl>div:last-child{border:0}.profile-details dt{color:#aaa;font-size:.85rem}.profile-details dd{margin:2px 0 0;overflow-wrap:anywhere}.profile-account-note{font-size:.9rem;color:#bbb}
@@ -90,3 +92,58 @@ body.profile-open{overflow:hidden}
   .auth-dialog .booking-card{padding:22px 15px}
   .auth-close{right:12px;top:12px}
 }
+
+/* Agendamento como janela de tela cheia: a pagina de fundo fica parada e cada etapa usa a propria area. */
+body.booking-open{position:fixed;top:var(--booking-page-top,0);left:0;right:0;width:100%;height:100%;overflow:hidden;overscroll-behavior:none}
+#agenda:not(.booking-screen-open) .booking-inline>:not(#booking-launch):not(#profile-page){display:none!important}
+#agenda .booking-screen-heading{display:flex;align-items:center;justify-content:space-between;gap:14px;margin-bottom:18px}
+#agenda .booking-screen-heading h2{margin:0 0 8px;font-size:clamp(1.55rem,4vw,2.15rem);line-height:1.15}
+#agenda .booking-screen-heading p{margin:0;color:#c0bbb2}
+.booking-screen-close{display:none;flex:none;align-items:center;gap:8px;min-height:46px;padding:8px 14px;border:1px solid rgba(255,255,255,.3);border-radius:999px;background:#151412;color:#fff;font:inherit;cursor:pointer}
+.booking-screen-close span{font-size:1.35rem;line-height:1}
+.booking-screen-close[hidden]{display:none!important}
+.booking-launch{display:grid;justify-items:start;gap:12px;padding:22px;border:1px solid rgba(255,255,255,.22);border-radius:12px;background:rgba(255,255,255,.04)}
+.booking-launch p{margin:0;color:#c0bbb2}
+.booking-launch .btn{min-height:48px}
+#agenda.booking-screen-open{position:fixed;inset:0;z-index:13000;width:100%;height:100vh;height:100dvh;overflow:hidden;padding:0;background-color:#080807;background-image:linear-gradient(rgba(255,255,255,.035) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.035) 1px,transparent 1px);background-size:32px 32px;overscroll-behavior:none}
+#agenda.booking-screen-open>.wrap{display:flex;flex-direction:column;width:100%;max-width:800px;height:100%;height:100dvh;margin:0 auto;padding:max(14px,env(safe-area-inset-top,0px)) max(16px,env(safe-area-inset-right,0px)) max(12px,env(safe-area-inset-bottom,0px)) max(16px,env(safe-area-inset-left,0px))}
+#agenda.booking-screen-open .booking-screen-heading{flex:none;margin:0;padding:0 0 14px;border-bottom:1px solid rgba(255,255,255,.15)}
+#agenda.booking-screen-open .booking-screen-heading h2{font-size:clamp(1.35rem,5vw,1.9rem)}
+#agenda.booking-screen-open .booking-screen-close{display:flex}
+#agenda.booking-screen-open .booking-inline{display:flex;flex:1;flex-direction:column;min-height:0;max-width:none;margin:0;padding:12px 0 0;overflow-x:hidden;overflow-y:auto;overscroll-behavior:contain;-webkit-overflow-scrolling:touch;scroll-behavior:auto}
+#agenda.booking-screen-open .booking-launch{display:none}
+#agenda.booking-screen-open .booking-card{width:100%;max-width:none;margin:0;padding:clamp(16px,4vw,26px);border-radius:12px;background:#11100e;box-shadow:none}
+#agenda.booking-screen-open .booking-card h2{font-size:clamp(1.3rem,5vw,1.8rem);line-height:1.2}
+#agenda.booking-screen-open #auth-dialog .booking-card{width:auto;max-width:none;margin:0;padding:clamp(22px,5vw,38px);border:0;background:transparent;box-shadow:none}
+#agenda.booking-screen-open .booking-wizard{overflow:visible}
+#agenda.booking-screen-open .booking-step{margin:0;padding:0}
+#agenda.booking-screen-open .booking-step h3{font-size:1.12rem;line-height:1.35}
+#agenda.booking-screen-open .booking-step-actions{position:static;display:grid;grid-template-columns:1fr 1fr;margin-top:18px;padding:0;background:transparent}
+#agenda.booking-screen-open .booking-step-actions>.btn{min-width:0;width:100%;min-height:48px;margin:0;padding:10px;line-height:1.25}
+#agenda.booking-screen-open .booking-progress{margin-bottom:18px}
+#agenda.booking-screen-open .booking-success{display:grid;justify-items:center;gap:14px;text-align:center;margin:auto 0}
+#agenda.booking-screen-open .booking-success h2{margin:0}
+#agenda.booking-screen-open .booking-success p{overflow-wrap:anywhere}
+#agenda.booking-screen-open .booking-success .btn{width:100%;min-height:48px}
+.booking-success-mark{display:grid;place-items:center;width:56px;height:56px;border:2px solid #c49a58;border-radius:50%;color:#c49a58;font-size:30px}
+#booking-success[hidden],#booking-loading[hidden]{display:none!important}
+#agenda.booking-screen-open #auth-modal{z-index:14000}
+#agenda.booking-screen-open #profile-page{z-index:15000}
+#agenda.booking-screen-open .booking-loading{margin:auto 0;text-align:center;color:#ddd}
+#agenda.booking-screen-open .booking-step[data-booking-step="1"] .service-list{max-height:36dvh;overflow-y:auto;overscroll-behavior:contain;padding:2px}
+.appointments-heading{display:flex;align-items:center;justify-content:space-between;gap:10px}.appointments-heading h2{margin:0!important}.appointments-heading .text-button{flex:none}
+#agenda.booking-screen-open #view-my-appointments{display:block;margin-top:12px;padding-inline:0}
+@media(max-width:560px){
+  #agenda .booking-screen-heading{align-items:flex-start}
+  #agenda .booking-screen-heading p{font-size:.9rem;line-height:1.4}
+  .booking-screen-close{min-height:44px;padding:7px 10px;font-size:.88rem}
+  .booking-launch{padding:18px}
+  #agenda.booking-screen-open>.wrap{padding-inline:max(12px,env(safe-area-inset-left,0px)) max(12px,env(safe-area-inset-right,0px))}
+  #agenda.booking-screen-open .booking-inline{padding-top:10px}
+  #agenda.booking-screen-open .booking-card{padding:16px 13px}
+  #agenda.booking-screen-open .booking-step-actions{grid-template-columns:1fr 1fr;gap:8px}
+  #agenda.booking-screen-open .booking-step-actions>.btn{font-size:14px}
+  #agenda.booking-screen-open .booking-progress li{flex-direction:row;gap:5px;font-size:.72rem;padding-bottom:10px}
+}
+@media(max-height:700px){#agenda.booking-screen-open .booking-inline{padding-top:8px}#agenda.booking-screen-open .booking-card{padding-block:13px}#agenda.booking-screen-open .booking-progress{margin-bottom:12px}#agenda.booking-screen-open .booking-step fieldset{margin-block:9px}}
+@media(prefers-reduced-motion:reduce){#agenda.booking-screen-open .booking-inline{scroll-behavior:auto}}

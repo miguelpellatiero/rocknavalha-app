@@ -76,6 +76,10 @@
   <div id="account-shortcut" class="account-shortcut" hidden>
     <span class="account-avatar-wrap"><img id="account-avatar" class="account-avatar" alt="" referrerpolicy="no-referrer" hidden><span id="account-avatar-fallback" class="account-avatar-fallback" aria-hidden="true">RN</span></span>
     <span id="account-summary" class="account-summary">Minha conta</span>
+    <span id="account-role-links" class="account-role-links" hidden>
+      <a id="barber-portal-link" class="account-role-link" href="barbeiro.html" hidden>Abrir agenda</a>
+      <a id="admin-portal-link" class="account-role-link" href="admin.html" hidden>Abrir administração</a>
+    </span>
     <button id="open-account" class="account-profile-button" type="button">Perfil</button>
   </div>
 </header>
@@ -128,9 +132,9 @@
 
 <section id="agenda">
   <div class="wrap">
-    <h2>Agendamento online</h2>
-    <p>Escolha os servicos, confira os horarios disponiveis e confirme sua reserva por aqui.</p>
+    <div class="booking-screen-heading"><div><h2 id="booking-screen-title">Agendamento online</h2><p>Escolha seu serviço, horário e confirme a reserva.</p></div><button id="close-booking" class="booking-screen-close" type="button" aria-label="Fechar agendamento" hidden>Fechar <span aria-hidden="true">×</span></button></div>
     <div class="booking-inline">
+      <div id="booking-launch" class="booking-launch"><p>Agende em poucos passos, sem sair desta página.</p><button id="booking-open-button" class="btn" type="button">Começar agendamento</button></div>
       <div id="auth-modal" class="auth-modal" hidden>
         <div class="auth-backdrop" data-auth-close></div>
         <section id="auth-dialog" class="auth-dialog" role="dialog" aria-modal="true" aria-labelledby="account-title" tabindex="-1">
@@ -186,6 +190,7 @@
           </main>
         </div>
       </section>
+      <div id="booking-loading" class="booking-card booking-loading" role="status" aria-live="polite" hidden>Carregando seus dados e agendamentos…</div>
       <div id="active-booking-notice" class="booking-card" hidden>
         <h2>Voce ja tem um agendamento ativo</h2>
         <p id="active-booking-message">Gerencie seu horario abaixo. Para incluir outro atendimento, fale diretamente com a barbearia.</p>
@@ -214,6 +219,7 @@
           <label>Profissional<select id="barber-select"><option value="">Qualquer profissional</option></select></label>
           <fieldset><legend>Servicos</legend><div id="service-list" class="service-list">Carregando servicos...</div></fieldset>
           <button id="booking-next-services" class="btn booking-next" type="button" disabled>Escolher dia e horario</button>
+          <button id="view-my-appointments" class="text-button" type="button">Ver meus agendamentos</button>
         </section>
         <section class="booking-step" data-booking-step="2" aria-labelledby="booking-step-time" hidden>
           <h3 id="booking-step-time">2. Escolha o dia e horario</h3>
@@ -236,8 +242,15 @@
           <p id="booking-message" class="booking-message" role="status" aria-live="polite"></p>
         </section>
       </div>
+      <div id="booking-success" class="booking-card booking-success" hidden>
+        <div class="booking-success-mark" aria-hidden="true">✓</div>
+        <h2>Agendamento confirmado</h2>
+        <p id="booking-success-message" role="status" aria-live="polite"></p>
+        <button id="booking-view-appointments" class="btn" type="button">Ver meus agendamentos</button>
+        <button id="booking-success-close" class="text-button" type="button">Voltar ao site</button>
+      </div>
       <div id="my-appointments" class="booking-card" aria-labelledby="appointments-title" hidden>
-        <h2 id="appointments-title">Meus agendamentos</h2>
+        <div class="appointments-heading"><h2 id="appointments-title">Meus agendamentos</h2><button id="appointments-back" class="text-button" type="button">Voltar</button></div>
         <div id="appointment-list">Carregando...</div>
       </div>
     </div>
