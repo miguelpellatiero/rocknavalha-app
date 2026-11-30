@@ -1,4 +1,4 @@
-.plan{border:1px solid rgba(255,255,255,.35);border-radius:16px;padding:32px;max-width:640px;background:rgba(255,255,255,.04)}
+﻿.plan{border:1px solid rgba(255,255,255,.35);border-radius:16px;padding:32px;max-width:640px;background:rgba(255,255,255,.04)}
 .plan-list{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr));gap:18px;align-items:stretch}.plan-list .plan{width:100%;max-width:640px;box-sizing:border-box;justify-self:center}
 .plan h2{margin-bottom:8px}.plan .price{font:700 56px Cinzel,serif;line-height:1;margin-bottom:12px}
 .news{display:grid;gap:12px;max-width:520px}
@@ -11,3 +11,34 @@
 #music-toggle{position:fixed;right:16px;bottom:calc(76px + env(safe-area-inset-bottom,0px));z-index:5;width:48px;height:48px;border-radius:50%;border:1px solid #fff;background:#000;color:#fff;font-size:20px;cursor:pointer}
 #music-toggle[aria-pressed=true]{background:#fff;color:#000}
 #music-toggle[hidden]{display:none}
+
+/* Ajustes finais de leitura e toque no site principal. */
+@media(max-width:560px){
+  .hero{padding:30px 0 48px}
+  .hero .wrap{padding-inline:14px}
+  .hero p{font-size:16px;line-height:1.55;margin:18px 0}
+  .hero .btn{display:flex;justify-content:center;align-items:center;width:100%;min-height:48px;margin:10px 0;padding:12px 16px;text-align:center}
+  .logo .big{font-size:clamp(44px,14vw,68px);letter-spacing:0}
+  .logo .sm{font-size:12px;letter-spacing:.35em}
+  .logo .amp{font-size:clamp(25px,7vw,36px);min-width:48px;padding-bottom:.25em}
+  .logo .amp hr{border-top-width:2px}
+  .logo .bar{height:4px}
+  .setlist{max-width:100%;padding:22px 18px;transform:none!important;overflow-wrap:anywhere}
+  .setlist h2{font-size:clamp(25px,7vw,34px);line-height:1.15}
+  .split{gap:24px}
+  .score{font-size:clamp(54px,16vw,72px)}
+  .rev{padding-left:12px}
+  .rev p{font-size:16px;line-height:1.5}
+  footer{padding:24px 16px;font-size:13px;overflow-wrap:anywhere}
+  #inst{left:10px;bottom:calc(10px + env(safe-area-inset-bottom,0px));max-width:calc(100vw - 76px);min-height:44px}
+  #music-toggle{right:10px;bottom:calc(76px + env(safe-area-inset-bottom,0px));width:46px;height:46px}
+}
+@media(max-width:360px){
+  .wrap{padding-inline:12px}
+  .logo .big{font-size:clamp(40px,13.4vw,48px)}
+  .logo .amp{min-width:40px}
+  .status{font-size:12px;padding:4px 8px}
+  header nav a.btn{width:100%;text-align:center}
+}
+@media(max-width:720px){header nav a.btn{min-height:46px}.account-profile-button{min-height:44px}}
+@media(max-width:560px){body:has(#cookie-notice:not([hidden])) #music-toggle{bottom:calc(190px + env(safe-area-inset-bottom,0px))}}

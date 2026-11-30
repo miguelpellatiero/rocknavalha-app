@@ -16,3 +16,31 @@
 @media(max-width:600px){body{padding:14px 12px 28px}.barber-login{margin:4vh auto;padding:18px}.barber-header{align-items:flex-start}.barber-header h1{font-size:1.5rem}.barber-nav{grid-template-columns:1fr}.barber-nav button{width:100%}.barber-form{padding:12px}.barber-form-grid{grid-template-columns:1fr}.barber-view h2{font-size:1.25rem}.barber-appointment button,.barber-block button{width:100%}}
 .barber-agenda-date{display:flex;align-items:end;gap:10px;max-width:520px;margin:12px 0 18px}.barber-agenda-date label{display:grid;gap:6px;flex:1}.barber-agenda-date input{min-height:46px;box-sizing:border-box}.barber-agenda-date button{min-height:46px}.barber-completion-form{display:grid;gap:8px;margin-top:14px;padding:14px;border:1px solid #b18b4e;border-radius:9px;background:#171510}.barber-completion-form h3{margin:0 0 4px}.barber-completion-form label{display:grid;gap:5px}.barber-completion-form input,.barber-completion-form select,.barber-completion-form textarea{width:100%;box-sizing:border-box;min-height:46px}.barber-completion-form textarea{padding:10px}.barber-completion-form [role=status]{color:#e3c88f}.barber-payment-summary{margin:12px 0;padding:12px;border-left:3px solid #c49a58;background:#171510}.barber-payment-summary p{margin:5px 0}.barber-payment-summary small,.barber-payment-warning{color:#d6b36a}.barber-payment-warning{padding:10px;border:1px solid #806536;border-radius:8px}
 @media(max-width:600px){.barber-agenda-date{align-items:stretch}.barber-agenda-date label{min-width:0}.barber-agenda-date button{align-self:end}.barber-completion-form{padding:11px}}
+
+/* Ajustes para que a agenda do barbeiro caiba em telas estreitas e seja facil de tocar. */
+*,*::before,*::after{box-sizing:border-box}.barber-login,.barber-form,.barber-view,.barber-appointment,.barber-block{min-width:0;max-width:100%}.barber-appointment{overflow-wrap:anywhere}.barber-completion-form textarea{resize:vertical}.barber-agenda-date input,.barber-completion-form input,.barber-completion-form select,.barber-completion-form textarea{font-size:16px}.barber-header button{min-width:72px;min-height:46px}
+@media(max-width:600px){
+  body{padding:12px 10px calc(24px + env(safe-area-inset-bottom,0px));overflow-x:hidden}
+  .barber-login{width:100%;padding:16px;margin:3vh auto 0}
+  .barber-header{align-items:center;gap:8px}
+  .barber-header h1{font-size:clamp(1.2rem,6vw,1.5rem)}
+  .barber-header p{font-size:.9rem;overflow-wrap:anywhere}
+  .barber-nav{grid-template-columns:repeat(2,minmax(0,1fr));gap:7px}
+  .barber-nav button{min-width:0;min-height:48px;padding:9px 7px;white-space:normal;line-height:1.25}
+  .barber-note{font-size:.9rem;line-height:1.5}
+  .barber-view{margin-top:18px}
+  .barber-appointment,.barber-block{padding:12px}
+  .barber-appointment select,.barber-appointment button,.barber-block button{width:100%;max-width:none;min-height:46px}
+  .barber-agenda-date{max-width:none}
+  .barber-agenda-date button{min-width:68px;padding-inline:10px}
+  .barber-form{padding:10px}
+  #service-options{grid-template-columns:1fr}
+}
+@media(max-width:360px){
+  body{padding-inline:8px}
+  .barber-header{align-items:flex-start}
+  .barber-header button{min-width:58px;padding-inline:10px}
+  .barber-nav{grid-template-columns:1fr 1fr}
+  .barber-appointment,.barber-block{padding:10px}
+}
+@media(max-width:640px){.barber-login input,.barber-login button,.barber-form input,.barber-form select,.barber-form button{min-height:46px}.barber-form input[type=checkbox]{width:20px;min-height:20px}}

@@ -70,3 +70,23 @@ body.profile-open{overflow:hidden}
 .cookie-notice strong{font-family:Cinzel,Georgia,serif}.cookie-notice p{margin:6px 0 0;color:#c9c4bb;font-size:.9rem;line-height:1.5}.cookie-notice a{color:#e0c28b}.cookie-notice .btn{flex:none;min-height:44px;padding:10px 20px;cursor:pointer}
 .privacy-ack{display:flex;align-items:flex-start;gap:11px;padding:12px 0;margin:8px 0 14px!important;color:#c9c4bb;font-size:.9rem;line-height:1.5}.privacy-ack input{width:20px!important;height:20px;flex:none;accent-color:#c49a58;margin:2px 0 0}.privacy-ack a{color:#e0c28b}.profile-edit-form label{margin:4px 0}.profile-edit-hint{margin:0;color:#bbb;font-size:.88rem;line-height:1.5}.profile-edit-form>button{min-height:50px;margin-top:8px}
 @media(max-width:560px){.cookie-notice{left:10px;right:10px;bottom:max(10px,env(safe-area-inset-bottom,0));padding:15px;display:grid;gap:12px}.cookie-notice .btn{width:100%}}
+
+/* Em telefones estreitos, manter passos e botoes dentro da largura visivel. */
+@media(max-width:420px){
+  .booking-inline .booking-card{padding:18px 13px}
+  .booking-progress{margin-bottom:18px}
+  .booking-progress li{flex-direction:column;gap:4px;padding-inline:1px;text-align:center;font-size:.72rem}
+  .booking-progress li>span{width:26px;height:26px}
+  .booking-step-actions{position:static;display:grid;grid-template-columns:1fr 1fr}
+  .booking-step-actions>.btn{width:100%;font-size:14px;line-height:1.25}
+  .booking-wizard .slot-list{grid-template-columns:repeat(3,minmax(0,1fr));gap:7px}
+  .booking-wizard .slot-button{width:100%;padding:9px 4px;font-size:14px}
+  .booking-tabs{gap:7px}
+  .booking-tabs button{min-width:0;padding:10px 8px;font-size:14px}
+  .account-shortcut{gap:7px}
+  .account-profile-button{padding:8px 10px}
+  .auth-modal{padding:8px}
+  .auth-dialog{width:100%;max-height:calc(100dvh - 16px)}
+  .auth-dialog .booking-card{padding:22px 15px}
+  .auth-close{right:12px;top:12px}
+}
