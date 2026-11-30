@@ -16,7 +16,7 @@ function out(){sb.auth.signOut().then(function(){location.reload()})}
 // ver/ocultar senha
 document.querySelectorAll(".eye").forEach(function(b){b.onclick=function(){var i=$(b.dataset.for),s=i.type==="password";i.type=s?"text":"password";b.textContent=s?"Ocultar":"Mostrar";b.setAttribute("aria-pressed",s);b.setAttribute("aria-label",s?"Ocultar senha":"Mostrar senha")}});
 // login
-$("g").onclick=function(){sb.auth.signInWithOAuth({provider:"google",options:{redirectTo:location.origin+location.pathname}})};
+$("g").onclick=function(){var b=$("g"),m=$("lm");b.disabled=true;m.textContent="Abrindo o Google...";sb.auth.signInWithOAuth({provider:"google",options:{redirectTo:location.origin+location.pathname}}).then(function(r){if(r.error){console.error("Falha ao iniciar OAuth Google no painel",r.error);b.disabled=false;m.textContent="Não foi possível abrir o Google: "+(r.error.message||"confira as URLs permitidas no Supabase e o provedor Google.")}}).catch(function(e){console.error("Falha ao iniciar OAuth Google no painel",e);b.disabled=false;m.textContent="Não foi possível iniciar o login Google. Confira a conexão e as URLs do OAuth."})};
 $("lf").onsubmit=function(e){e.preventDefault();$("lm").textContent="";
   sb.auth.signInWithPassword({email:$("em").value.trim(),password:$("pw").value}).then(function(r){if(r.error){$("lm").textContent="E-mail ou senha incorretos.";return}$("pw").value=""})};
 $("forgot").onclick=function(){var m=$("em").value.trim();if(!m){$("lm").textContent="Digite seu e-mail acima primeiro.";return}

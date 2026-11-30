@@ -5,22 +5,23 @@ Site + app instalável (PWA) com agenda no Supabase e painel do barbeiro.
 ## Colocar no ar (GitHub Pages)
 1. Crie o repositório e envie esta pasta (veja os comandos abaixo).
 2. Settings > Pages > Source: `main` / `(root)`.
-3. Site: https://miguelpellatiero.github.io/barbearia-rocknavalha/
+3. Site: https://miguelpellatiero.github.io/rocknavalha-app/
 
 ```
 git init && git add . && git commit -m "Site Rock & Navalha"
 git branch -M main
-git remote add origin https://github.com/miguelpellatiero/barbearia-rocknavalha.git
+git remote add origin https://github.com/miguelpellatiero/rocknavalha-app.git
 git push -u origin main
 ```
 
 ## Supabase (agenda, precos e painel)
 
 1. Crie o projeto e execute no SQL Editor: `supabase/schema.sql`, depois `20261130_customer_booking.sql`, `20261130_one_active_booking_per_customer.sql`, `20261130_booking_for_another_customer.sql`, `20261130_admin_retention_limits.sql`, `20261130_barber_portal.sql`, `20261201_customer_profile_retention.sql`, `20261202_profile_privacy_acknowledgement.sql` e, por último, `20261203_monthly_finance_and_33_day_retention.sql`.
-2. Em Authentication, mantenha os cadastros habilitados, exija confirmacao de e-mail e permita os enderecos do site publicado e de desenvolvimento em URL Configuration. Inclua tambem o retorno `https://miguelpellatiero.github.io/barbearia-rocknavalha/barbeiro.html`. Para Google, habilite o provedor com o OAuth Client ID e Client Secret do Google Cloud.
-3. Configure a Project URL e a chave publica (Publishable/anon) em assets/js/config.js. Nunca coloque service_role ou uma chave secret no frontend.
-4. O barbeiro entra uma vez com sua conta Google ou e-mail/senha; depois associe essa conta a public.admins usando o SQL da secao Acesso do barbeiro.
-5. Publique o site. Clientes agendam na pagina inicial; administradores gerenciam o sistema em `/admin.html` e barbeiros usam `/barbeiro.html`.
+2. Em Authentication > URL Configuration, use `https://miguelpellatiero.github.io/rocknavalha-app/` como Site URL e adicione aos Redirect URLs `https://miguelpellatiero.github.io/rocknavalha-app/`, `https://miguelpellatiero.github.io/rocknavalha-app/admin.html` e `https://miguelpellatiero.github.io/rocknavalha-app/barbeiro.html`. Para desenvolvimento local, inclua tambem a URL e porta que seu servidor local usa.
+3. Em Authentication > Sign In / Providers > Google, habilite Google e configure o OAuth Client ID e Client Secret do Google Cloud. No Google Cloud, use `https://miguelpellatiero.github.io` em Authorized JavaScript origins e a URL de callback exibida pelo Supabase (formato `https://SEU-PROJETO.supabase.co/auth/v1/callback`) em Authorized redirect URIs. A URL de callback do Google e a URL final do site sao diferentes.
+4. Configure a Project URL e a chave publica (Publishable/anon) em assets/js/config.js. Nunca coloque service_role ou uma chave secret no frontend.
+5. O barbeiro entra uma vez com sua conta Google ou e-mail/senha; depois associe essa conta a public.admins usando o SQL da secao Acesso do barbeiro.
+6. Publique o site. Clientes agendam na pagina inicial; administradores gerenciam o sistema em `/admin.html` e barbeiros usam `/barbeiro.html`.
 
 ## Música
 Coloque 4 arquivos em `assets/audio/` (`musica-1.mp3` ... `musica-4.mp3`), livres de direitos autorais. A cada visita toca a próxima faixa. Sem os arquivos, o botão ♫ some.
