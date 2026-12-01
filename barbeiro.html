@@ -43,10 +43,41 @@
     <p class="barber-note">Este painel só altera sua agenda. Serviços, preços e configurações do site ficam com o administrador.</p>
 
     <section id="view-agenda" class="barber-view">
-      <h2>Próximos horários</h2>
-      <p>Escolha o dia para ver os horários e registrar cortes concluídos. O histórico detalhado é mantido por 33 dias.</p>
-      <div class="barber-agenda-date"><label for="agenda-date">Dia da agenda<input id="agenda-date" type="date"></label><button id="agenda-today" type="button">Hoje</button></div>
-      <div id="appointments" aria-live="polite">Carregando agenda…</div>
+      <h2>Agenda mensal</h2>
+      <p>Selecione um dia para ver os horários e registrar cortes concluídos. O histórico detalhado é mantido por 33 dias.</p>
+      <div id="barber-calendar-view">
+        <section class="card calendar-toolbar">
+          <button id="calendar-prev" type="button" aria-label="Mês anterior">‹</button>
+          <label>Mês <input id="calendar-month" type="month"></label>
+          <button id="calendar-next" type="button" aria-label="Próximo mês">›</button>
+          <button id="calendar-today" type="button">Hoje</button>
+        </section>
+        <div id="calendar-summary" class="calendar-summary" aria-live="polite"></div>
+        <section class="card calendar-card">
+          <div class="calendar-weekdays" aria-hidden="true"><span>Seg</span><span>Ter</span><span>Qua</span><span>Qui</span><span>Sex</span><span>Sáb</span><span>Dom</span></div>
+          <div id="calendar-grid" class="calendar-grid" role="grid" aria-label="Calendário mensal da agenda"></div>
+        </section>
+        <p class="calendar-hint">Toque em um dia para abrir os horários.</p>
+        <section class="card">
+          <h3>Cancelamentos recentes</h3>
+          <div id="calendar-cancelled" aria-live="polite">Carregando cancelamentos…</div>
+        </section>
+      </div>
+      <section id="barber-day-view" hidden>
+        <header class="card day-page-header">
+          <button id="day-back" type="button">← Voltar ao calendário</button>
+          <h2 id="selected-day-title"></h2>
+          <p>Horários e atendimentos deste dia.</p>
+        </header>
+        <label class="barber-agenda-filter" for="agenda-filter">Mostrar
+          <select id="agenda-filter">
+            <option value="all">Todos os horários</option>
+            <option value="available">Somente livres</option>
+            <option value="booked">Somente preenchidos</option>
+          </select>
+        </label>
+        <div id="appointments" class="day-timeline" aria-live="polite">Carregando agenda…</div>
+      </section>
     </section>
 
     <section id="view-novo" class="barber-view" hidden>

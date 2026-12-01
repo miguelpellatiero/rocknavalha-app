@@ -72,3 +72,8 @@ Os dados detalhados de atendimentos concluídos ficam por 33 dias a partir da co
 No botão **Perfil**, o cliente vê nome, telefone e e-mail, pode sair para trocar de conta ou pedir a exclusão permanente. A exclusão cancela horários futuros, anonimiza o contato e as observações dos agendamentos, remove o perfil, a conta de autenticação e a inscrição promocional. A agenda mantém apenas registros anonimizados conforme os prazos operacionais. Administradores e barbeiros precisam ser desvinculados pelo responsável antes de excluir suas contas.
 
 Uma rotina diária remove até 50 contas de clientes que passaram 30 dias sem um agendamento concluído; para quem nunca concluiu um, a contagem começa na data de cadastro. Contas com horário ativo e contas de funcionários são preservadas. Depois da remoção, a pessoa precisa criar uma conta novamente para agendar.
+
+## Customer cancellation rules
+
+After running the migrations above, also apply supabase/migrations/20261201_customer_cancellation_and_barber_status.sql in the SQL Editor. The customer who owns the appointment can cancel a pending or confirmed booking only at least three hours before it starts. Barbers and admins cannot cancel or reactivate a cancelled appointment. Recent cancellations remain visible to the barber as **Cancelled**, and the released time slot can be booked for another customer.
+
