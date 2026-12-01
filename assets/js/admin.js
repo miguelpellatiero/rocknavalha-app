@@ -23,7 +23,7 @@ $("forgot").onclick=function(){var m=$("em").value.trim();if(!m){$("lm").textCon
   sb.auth.resetPasswordForEmail(m,{redirectTo:location.origin+location.pathname}).then(function(){$("lm").textContent="Se o e-mail estiver cadastrado, você receberá um link."})};
 // porteiro: precisa estar logado + ser admin + ter passado pela verificação em duas etapas
 function gate(){sb.auth.getSession().then(function(s){
-  if(!s.data.session){view("login");return}
+  if(!s.data.session){gated=false;view("login");return}
   sb.rpc("am_i_admin").then(function(r){
     if(r.error||!r.data){sb.auth.signOut();view("login");$("lm").textContent="Esta conta não tem permissão de administrador.";return}
     sb.auth.mfa.getAuthenticatorAssuranceLevel().then(function(a){var l=a.data||{};
@@ -48,7 +48,7 @@ function idle(){clearTimeout(T);T=setTimeout(out,15*60*1000)}
 function start(){history.replaceState(null,"",location.pathname);view("app");idle();show("agenda")}
 sb.auth.onAuthStateChange(function(ev){
   if(ev==="PASSWORD_RECOVERY"){view("np");return}
-  if((ev==="INITIAL_SESSION"||ev==="SIGNED_IN")&&!gated){gated=true;setTimeout(gate,0)}
+  if(ev==="INITIAL_SESSION"||ev==="SIGNED_IN"){gated=true;setTimeout(gate,0)}
   if(ev==="SIGNED_OUT")gated=false});
 
 // ===== painel =====
